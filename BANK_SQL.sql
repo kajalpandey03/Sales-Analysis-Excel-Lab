@@ -82,3 +82,39 @@ select * from Customers order by accountcreation_date limit 1 offset 1;
 select * from accounts;
 select max(balance) from accounts group by AccountType;
 
+#to find the unique accounttype
+select distinct(AccountType) from accounts;
+#group  by
+select min(balance), AccountType from accounts group by AccountType;
+select max(balance), AccountType from accounts group by AccountType;
+select sum(balance), AccountType from accounts group by AccountType;
+select count(balance), AccountType from accounts group by AccountType;
+select avg(balance), AccountType from accounts group by AccountType;
+select min(balance) as minimum_amount, max(balance), sum(balance),
+count(balance), avg(balance), AccountType
+from accounts group by AccountType;
+#NUll handing
+select * from customers;
+select * from customers where email IS NULL;
+select * from customers where lastname is null;
+select * from customers where email is not null;
+insert into loans (LoanID, LoanAmount, InterestRate, StartDate, EndDate)
+values (21, 40000000, 5.6, "2025-07-23", "2028-07-20");
+insert into loans (LoanID, LoanAmount, StartDate, EndDate)
+values (22, 45000000, "2024-08-20", "2029-07-23");
+insert into loans (LoanID, LoanAmount,InterestRate, StartDate, EndDate)
+values (23, 50000000,12.5, "2023-06-03", "2028-07-20"), 
+(24, 60000000,17.6, "2024-09-13", "2027-07-20"),
+(25, 55000000, 15.5,"2025-10-12", "2029-12-13");
+select * from loans;
+select * from loans where StartDate>"2024-10-12";
+select max(InterestRate) from loans;
+select InterestRate from loans order by InterestRate desc limit 1;
+# Cases
+select LoanID, LoanAmount,
+case
+     when LoanAmount>58000000 then "Premium Loan"
+     when LoanAmount>54000000 then "Standard Loan"
+     else "Basic Loan"
+     end
+     as loan_type from loans;
