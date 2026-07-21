@@ -76,5 +76,5 @@ ALTER TABLE Customers
 MODIFY FirstName VARCHAR(50) NOT NULL;
 ALTER TABLE Customers
 ADD CONSTRAINT uq_Email UNIQUE (Email);
-
-
+select * from Customers;
+select * from Customers order by accountcreation_date;
