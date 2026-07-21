@@ -78,3 +78,7 @@ ALTER TABLE Customers
 ADD CONSTRAINT uq_Email UNIQUE (Email);
 select * from Customers;
 select * from Customers order by accountcreation_date;
+select * from Customers order by accountcreation_date limit 1 offset 1;
+select * from accounts;
+select max(balance) from accounts group by AccountType;
+
