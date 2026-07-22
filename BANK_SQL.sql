@@ -110,11 +110,23 @@ select * from loans;
 select * from loans where StartDate>"2024-10-12";
 select max(InterestRate) from loans;
 select InterestRate from loans order by InterestRate desc limit 1;
-# Cases
-select LoanID, LoanAmount,
-case
-     when LoanAmount>58000000 then "Premium Loan"
+--- Cases
+select LoanID, LoanAmount, case
+    when LoanAmount>58000000 then "Premium Loan"
      when LoanAmount>54000000 then "Standard Loan"
      else "Basic Loan"
-     end
-     as loan_type from loans;
+     end as loan_type 
+from loans;
+USE bankingdb;
+select AccountID, Balance, rank() over (order by Balance) from accounts;
+select AccountID, Balance, rank() over (partition by AccountType order by Balance) from accounts;
+select AccountID, Balance ,rank() over (partition by AccountType order by balance desc) 
+as ranking from accounts;
+select AccountID, Balance ,dense_rank() over (partition by AccountType order by balance desc) 
+as ranking from accounts;
+select AccountID, Balance ,percent_rank() over (partition by AccountType order by balance desc) 
+as ranking from accounts;
+select AccountID, Balance ,lead(Balance) over (partition by AccountType order by balance desc) 
+as ranking from accounts;
+select AccountID, Balance ,lag(Balance) over (partition by AccountType order by balance desc) 
+as ranking from accounts;
