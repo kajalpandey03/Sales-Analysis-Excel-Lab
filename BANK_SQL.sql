@@ -130,3 +130,4 @@ select AccountID, Balance ,lead(Balance) over (partition by AccountType order by
 as ranking from accounts;
 select AccountID, Balance ,lag(Balance) over (partition by AccountType order by balance desc) 
 as ranking from accounts;
+select * from accounts;
