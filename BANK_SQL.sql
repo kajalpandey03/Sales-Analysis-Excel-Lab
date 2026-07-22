@@ -32,6 +32,11 @@ CREATE TABLE Transactions (
     Amount DECIMAL(10,2),
     TransactionType VARCHAR(20)
 );
+insert into Transactions(TransactionID, TransactionDate, Amount, TransactionType)
+values (1, "2020-08-03", 10000000.23, "Debit");
+insert into Transactions(TransactionID, TransactionDate, Amount, TransactionType)
+values (2, "2025-08-03", 1000000.023, "Credit");
+select * from Transactions;
 
 CREATE TABLE Branches (
     BranchID INT,
@@ -150,8 +155,11 @@ select min(Balance), AccountType from accounts group by AccountType
 having (min(Balance)>9000) order by min(Balance);
 select AccountType from accounts group by AccountType;
 select distinct AccountType from accounts;
-
-
+use dr320;
+select * from dsda320;
+select now();
+select current_date();
+select sysdate();
 
 
 
