@@ -118,7 +118,51 @@ select LoanID, LoanAmount, case
      end as loan_type 
 from loans;
 USE bankingdb;
-select AccountID, Balance, rank() over (order by Balance) from accounts;
+#rank without partition
+select AccountID, Balance, rank() over (order by Balance desc) from accounts;
+select AccountID, Balance ,dense_rank() over (order by Balance desc) from accounts;
+update accounts set Balance= 80000 where AccountID=105;
+#rank with partition
+select AccountID, Balance,AccountType, rank() over 
+(partition by AccountType Order by Balance desc) as 
+typewise_ranking from accounts;
+select AccountID, Balance,AccountType, dense_rank() over
+ (partition by AccountType Order by Balance desc) as 
+typewise_ranking from accounts;
+update accounts set Balance=80000 where AccountID=103;
+#lead and lag
+select AccountID, Balance, lead(Balance) over (order by Balance desc) as lead_balance
+from accounts;
+select AccountID, Balance, lag(Balance) over (order by Balance desc) as lead_balance
+from accounts;
+
+select AccountID, AccountType, Balance from accounts where AccountType= "Savings" or 
+AccountType= "Current";
+select * from accounts;
+#Membership
+select AccountID, AccountType, Balance from accounts where AccountType 
+in ("Savings", "Current");
+#having clause 
+select min(Balance), AccountType from accounts group by AccountType;
+select min(Balance), AccountType from accounts group by AccountType order by min(Balance);
+
+select min(Balance), AccountType from accounts group by AccountType
+having (min(Balance)>9000) order by min(Balance);
+select AccountType from accounts group by AccountType;
+select distinct AccountType from accounts;
+
+
+
+
+
+
+
+
+
+
+
+
+
 select AccountID, Balance, rank() over (partition by AccountType order by Balance) from accounts;
 select AccountID, Balance ,rank() over (partition by AccountType order by balance desc) 
 as ranking from accounts;
